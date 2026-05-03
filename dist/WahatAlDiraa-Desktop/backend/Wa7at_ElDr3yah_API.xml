@@ -1,0 +1,392 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Wa7at_ElDr3yah_API</name>
+    </assembly>
+    <members>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.AuthController.Login(Wa7at_ElDr3yah_API.DTOs.Auth.LoginDto)">
+            <summary>
+            Login using email and password.
+            </summary>
+            <remarks>
+            Returns a JWT token if the email and password are valid.
+            The token must be used in protected endpoints using Bearer authentication.
+            </remarks>
+            <param name="dto">Login credentials.</param>
+            <returns>JWT token and user information.</returns>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.AuthController.ForgotPassword(Wa7at_ElDr3yah_API.DTOs.Auth.ForgotPasswordDto)">
+            <summary>
+            Send a password reset code to the user's email.
+            </summary>
+            <remarks>
+            Business rules:
+            - User must exist by email.
+            - Reset code is sent to the user's email.
+            - Reset code is stored as a hash.
+            - Reset code expires after a limited time.
+            - User cannot request another reset code before the rate limit period ends.
+            </remarks>
+            <param name="dto">User email.</param>
+            <returns>Confirmation message if the reset code was sent.</returns>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.AuthController.ResetPassword(Wa7at_ElDr3yah_API.DTOs.Auth.ResetPasswordDto)">
+            <summary>
+            Reset user password using the verification code.
+            </summary>
+            <remarks>
+            Business rules:
+            - Reset code must be valid.
+            - Reset code must not be expired.
+            - New password must be strong.
+            - New password is stored as a BCrypt hash.
+            </remarks>
+            <param name="dto">Email, reset code, and new password.</param>
+            <returns>Confirmation message after password reset.</returns>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.BookingsController.GetAll">
+            <summary>
+            Get all bookings.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.BookingsController.GetById(System.Int32)">
+            <summary>
+            Get booking by id.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.BookingsController.Create(Wa7at_ElDr3yah_API.DTOs.Booking.BookingRequestDto)">
+            <summary>
+            Create a new booking.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.BookingsController.Update(System.Int32,Wa7at_ElDr3yah_API.DTOs.Booking.BookingRequestDto)">
+            <summary>
+            Update an existing booking.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.BookingsController.Delete(System.Int32)">
+            <summary>
+            Delete a booking.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.BookingsController.GetBookedDates">
+            <summary>
+            Get booked dates.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.BookingsController.Filter(System.Nullable{System.DateTime},System.Nullable{System.DateTime},System.Nullable{Wa7at_ElDr3yah_API.Models.BookingStatus})">
+            <summary>
+            Filter bookings by date range and status.
+            </summary>
+            <remarks>
+            Example:
+            GET /api/bookings/filter?from=2026-05-01&amp;to=2026-05-31&amp;status=Booked
+            </remarks>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.BookingsController.Search(System.String)">
+            <summary>
+            Search bookings by customer name or phone number.
+            </summary>
+            <remarks>
+            Example:
+            GET /api/bookings/search?keyword=Mahmoud
+            GET /api/bookings/search?keyword=0555
+            </remarks>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.CapitalsController.GetAll">
+            <summary>
+            Get all capital records.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.CapitalsController.GetById(System.Int32)">
+            <summary>
+            Get capital by id.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.CapitalsController.Create(Wa7at_ElDr3yah_API.DTOs.Capital.CapitalDto)">
+            <summary>
+            Create a new capital record.
+            </summary>
+            <remarks>
+            Rules:
+            - Amount must be greater than zero
+            - Linked to logged-in user
+            </remarks>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.CapitalsController.Update(System.Int32,Wa7at_ElDr3yah_API.DTOs.Capital.CapitalDto)">
+            <summary>
+            Update capital record.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.CapitalsController.Delete(System.Int32)">
+            <summary>
+            Delete capital record.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.CapitalsController.GetTotal">
+            <summary>
+            Get total capital.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.CapitalsController.GetLatest">
+            <summary>
+            Get latest capital record.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.ExpensesController.GetAll">
+            <summary>
+            Get all expenses.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.ExpensesController.GetById(System.Int32)">
+            <summary>
+            Get expense by id.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.ExpensesController.Create(Wa7at_ElDr3yah_API.DTOs.Expense.ExpenseDto)">
+            <summary>
+            Create a new expense.
+            </summary>
+            <remarks>
+            Rules:
+            - Amount must be greater than zero
+            - Expense is linked to the logged-in user
+            </remarks>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.ExpensesController.Update(System.Int32,Wa7at_ElDr3yah_API.DTOs.Expense.ExpenseDto)">
+            <summary>
+            Update an existing expense.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.ExpensesController.Delete(System.Int32)">
+            <summary>
+            Delete an expense.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.ExpensesController.Filter(System.String,System.String,System.Nullable{System.Decimal},System.Nullable{System.Decimal},System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            Filter expenses.
+            </summary>
+            <remarks>
+            Example:
+            GET /api/expenses/filter?keyword=clean&amp;category=Maintenance&amp;minAmount=100&amp;maxAmount=500
+            </remarks>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.ExpensesController.GetTotal">
+            <summary>
+            Get total expenses.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.ExpensesController.GetTotalByMonth(System.Int32,System.Int32)">
+            <summary>
+            Get total expenses for a specific month.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.ExpensesController.GetByUser(System.Int32)">
+            <summary>
+            Get expenses created by a specific user.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.ExpensesController.GetRecent(System.Int32)">
+            <summary>
+            Get recent expenses.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.ExpensesController.GetTop(System.Int32)">
+            <summary>
+            Get top expenses by amount.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.ExpensesController.GetPaged(System.Int32,System.Int32)">
+            <summary>
+            Get paginated expenses.
+            </summary>
+            <remarks>
+            Returns expenses by page number and page size.
+            Example:
+            GET /api/expenses/paged?pageNumber=1&amp;pageSize=10
+            </remarks>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.ExpensesController.GetCategories">
+            <summary>
+            Get all expense categories.
+            </summary>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.FinanceController.GetSummary">
+            <summary>
+            Get overall financial summary.
+            </summary>
+            <remarks>
+            Calculates:
+            - Total capital
+            - Total revenue from paid booking amounts
+            - Total expenses
+            - Available balance
+            - Net profit or loss
+            - Profit/loss percentage
+            </remarks>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.FinanceController.GetSummaryByMonth(System.Int32,System.Int32)">
+            <summary>
+            Get financial summary for a specific month and year.
+            </summary>
+            <remarks>
+            Calculates monthly revenue, expenses, profit/loss, and available balance.
+            Example:
+            GET /api/finance/summary-by-month?month=5&amp;year=2026
+            </remarks>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.MonthlyReportsController.GetAll">
+            <summary>
+            Get all generated monthly reports.
+            </summary>
+            <remarks>
+            Returns all stored monthly reports ordered by generated date.
+            </remarks>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.MonthlyReportsController.GetById(System.Int32)">
+            <summary>
+            Get monthly report by id.
+            </summary>
+            <remarks>
+            Returns a stored monthly report by its id.
+            </remarks>
+            <param name="id">Monthly report id.</param>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.MonthlyReportsController.GenerateMonthlyReport(System.Int32,System.Int32)">
+             <summary>
+             Generate and store monthly report.
+             </summary>
+             <remarks>
+             Generates a monthly report for a specific month and year.
+             The report calculates total revenue, total expenses, net profit/loss,
+             profit/loss percentage, generates a PDF file, stores the PDF path,
+             and saves the report snapshot in the database.
+            
+             Example:
+             POST /api/monthlyreports/generate?month=5&amp;year=2026
+             </remarks>
+             <param name="month">Month number from 1 to 12.</param>
+             <param name="year">Report year, for example 2026.</param>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.MonthlyReportsController.ExportPdf(System.Int32,System.Int32)">
+             <summary>
+             Export monthly report as PDF without storing a new report record.
+             </summary>
+             <remarks>
+             Generates a PDF file directly for a specific month and year.
+             This endpoint returns the PDF as a downloadable file.
+            
+             Example:
+             GET /api/monthlyreports/export-pdf?month=5&amp;year=2026
+             </remarks>
+             <param name="month">Month number from 1 to 12.</param>
+             <param name="year">Report year, for example 2026.</param>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.UsersController.GetAll">
+            <summary>
+            Get all users.
+            </summary>
+            <remarks>
+            Returns all system users including admins and owners.
+            Password hashes are not returned.
+            </remarks>
+            <returns>List of users.</returns>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.UsersController.GetById(System.Int32)">
+            <summary>
+            Get user by id.
+            </summary>
+            <remarks>
+            Returns user information using the user id.
+            Password hash is not returned.
+            </remarks>
+            <param name="id">User id.</param>
+            <returns>User details if found.</returns>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.UsersController.InitOwner(Wa7at_ElDr3yah_API.DTOs.User.UserRequestDto)">
+            <summary>
+            Initialize first owner (Development only).
+            </summary>
+            <remarks>
+            Creates the first Owner in the system.
+            This endpoint should be used ONLY once and then removed.
+            </remarks>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.UsersController.Create(Wa7at_ElDr3yah_API.DTOs.User.UserRequestDto)">
+            <summary>
+            Create a new system user.
+            </summary>
+            <remarks>
+            Business rules:
+            - Email must be unique.
+            - Password must be strong.
+            - Password is stored as a BCrypt hash.
+            - User can be Admin or Owner.
+            </remarks>
+            <param name="dto">User creation data.</param>
+            <returns>The created user details.</returns>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.UsersController.Update(System.Int32,Wa7at_ElDr3yah_API.DTOs.User.UserRequestDto)">
+            <summary>
+            Update an existing user.
+            </summary>
+            <remarks>
+            Business rules:
+            - User must exist.
+            - Email must remain unique.
+            - If password is provided, it must be strong and will be hashed.
+            - If password is empty, the old password remains unchanged.
+            </remarks>
+            <param name="id">User id.</param>
+            <param name="dto">Updated user data.</param>
+            <returns>The updated user details.</returns>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.UsersController.ToggleStatus(System.Int32)">
+            <summary>
+            Toggle user active status.
+            </summary>
+            <remarks>
+            Activates or deactivates a user account.
+            Inactive users cannot log in.
+            </remarks>
+            <param name="id">User id.</param>
+            <returns>Success message if status is updated.</returns>
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Controllers.UsersController.Delete(System.Int32)">
+            <summary>
+            Delete a user.
+            </summary>
+            <remarks>
+            Deletes a system user by id.
+            If the user is linked to bookings, expenses, or reports, deletion may fail because of database restrictions.
+            </remarks>
+            <param name="id">User id.</param>
+            <returns>Success message if deleted.</returns>
+        </member>
+        <member name="T:Wa7at_ElDr3yah_API.Migrations.Init">
+            <inheritdoc />
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Migrations.Init.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Migrations.Init.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Migrations.Init.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:Wa7at_ElDr3yah_API.Migrations.AddPasswordResetFields">
+            <inheritdoc />
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Migrations.AddPasswordResetFields.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Migrations.AddPasswordResetFields.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Wa7at_ElDr3yah_API.Migrations.AddPasswordResetFields.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

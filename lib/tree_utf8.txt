@@ -1,0 +1,77 @@
+﻿Folder PATH listing for volume OS
+Volume serial number is 00000045 20B2:7CC9
+C:.
+|   main.dart
+|   tree.txt
+|   
++---core
+|   +---constants
+|   |       app_constants.dart
+|   |       
+|   +---routes
+|   |       app_router.dart
+|   |       
+|   \---utils
+|           string_helpers.dart
+|           
+\---features
+    +---auth
+    |   +---data
+    |   |   \---repositories
+    |   |           auth_repository_impl.dart
+    |   |           
+    |   +---domain
+    |   |   \---repositories
+    |   |           auth_repository.dart
+    |   |           
+    |   \---presentation
+    |       +---cubit
+    |       |       auth_cubit.dart
+    |       |       auth_state.dart
+    |       |       
+    |       \---pages
+    |               login_page.dart
+    |               
+    +---customers
+    |   +---data
+    |   |   \---models
+    |   |           customer.dart
+    |   |           
+    |   \---presentation
+    |       +---cubit
+    |       |       customer_cubit.dart
+    |       |       
+    |       +---pages
+    |       |       customers_tab.dart
+    |       |       
+    |       \---widgets
+    |               add_customer_dialog.dart
+    |               
+    +---dashboard
+    |   \---presentation
+    |       \---pages
+    |               dashboard_page.dart
+    |               
+    \---reservations
+        +---data
+        |   +---models
+        |   |       reservation.dart
+        |   |       
+        |   \---repositories
+        |           reservation_repository_impl.dart
+        |           
+        +---domain
+        |   \---repositories
+        |           reservation_repository.dart
+        |           
+        \---presentation
+            +---cubit
+            |       reservation_cubit.dart
+            |       
+            +---pages
+            |       calendar_tab.dart
+            |       reservations_tab.dart
+            |       
+            \---widgets
+                    add_reservation_dialog.dart
+                    
